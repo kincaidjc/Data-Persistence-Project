@@ -1,10 +1,18 @@
 using UnityEngine;
+using System.Collections.Generic;
 
+[System.Serializable]
+public class HighScoreEntry
+{
+    public string playerName;
+    public int score;
+}
 public class DataManager : MonoBehaviour
 {
 
     public static DataManager Instance;
     public string playerName;
+    public List<HighScoreEntry> highScores = new List<HighScoreEntry>();
 
     private void Awake()
     {
@@ -27,5 +35,21 @@ public class DataManager : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public void AddHighScore(int score)
+    {
+        HighScoreEntry newScore = new HighScoreEntry();
+
+        newScore.playerName = playerName;
+        newScore.score = score;
+
+        highScores.Add(newScore);
+        highScores.Sort((a, b) => b.score.CompareTo(a.score));
+
+        if (highScores.Count > 5)
+        {
+            highScores.RemoveAt(highScores.Count - 1);
+        }
     }
 }

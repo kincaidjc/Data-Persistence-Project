@@ -43,7 +43,15 @@ public class MainManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        HighScoreText.text = $"Player: {DataManager.Instance.playerName}";
+        if (DataManager.Instance.highScores.Count > 0)
+        {
+            HighScoreText.text = $"High Score: {DataManager.Instance.highScores[0].score}  Player: {DataManager.Instance.playerName}";
+        }
+        else
+        {
+            HighScoreText.text = $"High Score: 0  Player: {DataManager.Instance.playerName}";
+        }
+
         const float step = 0.6f;
         int perLine = Mathf.FloorToInt(4.0f / step);
 
@@ -79,7 +87,7 @@ public class MainManager : MonoBehaviour
         {
             if (m_LaunchAction.WasPressedThisFrame()) // MIGRATED: was Input.GetKeyDown(KeyCode.Space)
             {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+                SceneManager.LoadScene("StartMenu");
             }
         }
     }
@@ -93,6 +101,7 @@ public class MainManager : MonoBehaviour
     public void GameOver()
     {
         m_GameOver = true;
+        DataManager.Instance.AddHighScore(m_Points);
         GameOverText.SetActive(true);
     }
 }
